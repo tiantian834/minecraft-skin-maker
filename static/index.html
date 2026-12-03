@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bedrock Skin Maker</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <main class="workspace">
+    <section class="left-panel">
+      <header class="header">
+        <h1>Bedrock Skin Maker</h1>
+        <p>Unggah tekstur skin PNG (64×64 atau 128×128) untuk membuat file <code>.mcpack</code> siap impor.</p>
+      </header>
+
+      <form id="skinForm" class="card">
+        <div class="upload-area" id="dropZone">
+          <input type="file" id="skinFile" name="skin_file" accept="image/png" required hidden />
+          <div id="uploadPlaceholder">
+            <p class="upload-title">Klik atau seret file <strong>.png</strong> ke sini</p>
+            <span class="upload-hint">Mendukung format standar 64×64 &amp; HD 128×128</span>
+          </div>
+
+          <div id="previewBox" class="preview-box hidden">
+            <img id="previewImg" alt="Pratinjau Skin" />
+            <div class="preview-meta">
+              <span id="fileName">-</span>
+              <span id="fileResolution" class="badge">-</span>
+              <button type="button" id="changeFileBtn" class="btn-secondary">Ganti File</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="packName">Nama Skin Pack</label>
+            <input type="text" id="packName" name="pack_name" value="Custom Bedrock Pack" required />
+          </div>
+
+          <div class="field">
+            <label for="skinName">Nama Karakter Skin</label>
+            <input type="text" id="skinName" name="skin_name" value="Karakter Utama" required />
+          </div>
+
+          <div class="field">
+            <label for="armModel">Model Lengan</label>
+            <select id="armModel" name="arm_model">
+              <option value="classic">Classic — Steve (4 piksel)</option>
+              <option value="slim">Slim — Alex (3 piksel)</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="statusMessage" class="status hidden" role="alert"></div>
+
+        <button type="submit" id="submitBtn" class="btn-primary">
+          Buat &amp; Unduh .mcpack
+        </button>
+      </form>
+    </section>
+
+    <aside id="viewer3dContainer" class="viewer-3d hidden" aria-label="Pratinjau Model 3D">
+      <div class="viewer-header">
+        <span>Pratinjau 3D (Seret untuk memutar)</span>
+        <button type="button" id="resetCameraBtn" class="btn-secondary">Reset Sudut</button>
+      </div>
+      <canvas id="skin3dCanvas" width="380" height="440"></canvas>
+    </aside>
+  </main>
+
+  <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
+  <script src="/static/script.js"></script>
+</body>
+</html>
